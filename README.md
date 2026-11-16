@@ -34,7 +34,7 @@ Use localhost or HTTPS for the most consistent experience.
 | Action | Keyboard |
 | --- | --- |
 | Play | Ctrl/Cmd + Enter |
-| Play or pause | Space |
+| Play or pause | Space or Tab |
 | Scroll backward / forward | Up / Down |
 | Decrease / increase speed | Left / Right |
 | Decrease / increase text size | - / + |
@@ -43,7 +43,9 @@ Use localhost or HTTPS for the most consistent experience.
 | Fullscreen | F |
 | Return to editor | Escape |
 
-Shortcuts apply in the reading view; focused form controls retain their normal keyboard behavior.
+Shortcuts apply in the reading view; focused form controls retain their normal keyboard behavior except that Tab also toggles playback.
+Use Shift + Tab to navigate controls in the reading view.
+Tab keeps its normal navigation behavior in the editor and dialogs.
 Click or tap the reading area to play or pause.
 Playback pauses when the tab becomes hidden.
 

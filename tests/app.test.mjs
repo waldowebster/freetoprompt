@@ -121,6 +121,44 @@ test('Play starts scrolling immediately and returning preserves the draft', () =
   assert.equal(app.elements.script.value, 'Keep this draft');
 });
 
+test('Tab pauses and resumes from focused playback controls without repeating', () => {
+  const app = boot('{"text":"A script"}');
+  app.elements.btnMode.fire('click');
+  const target = {closest: () => app.elements.btnPlay};
+  let prevented = 0;
+  const tab = {key: 'Tab', target, preventDefault() { prevented++; }};
+  app.window.fire('keydown', tab);
+  assert.equal(app.elements.btnPlay.textContent, 'Play');
+  app.tick(100);
+  const pausedPosition = app.elements.content.style.transform;
+  app.window.fire('keydown', {...tab, repeat: true});
+  app.tick(200);
+  assert.equal(app.elements.content.style.transform, pausedPosition);
+  app.window.fire('keydown', tab);
+  app.tick(300);
+  assert.equal(app.elements.btnPlay.textContent, 'Pause');
+  assert.notEqual(app.elements.content.style.transform, pausedPosition);
+  assert.equal(prevented, 3);
+});
+
+test('Tab navigation is preserved in the editor, dialogs, and modified key combinations', () => {
+  const app = boot('{"text":"A script"}');
+  const tab = {key: 'Tab', preventDefault() { assert.fail('Tab navigation must remain available'); }};
+  app.window.fire('keydown', tab);
+  assert.equal(app.elements.stage.hidden, true);
+  app.elements.btnMode.fire('click');
+  for (const modifier of ['shiftKey', 'ctrlKey', 'metaKey', 'altKey', 'isComposing']) {
+    app.window.fire('keydown', {...tab, [modifier]: true});
+    assert.equal(app.elements.btnPlay.textContent, 'Pause');
+  }
+  for (const dialog of [app.elements.shortcuts, app.elements.resetDialog]) {
+    dialog.showModal();
+    app.window.fire('keydown', tab);
+    assert.equal(app.elements.btnPlay.textContent, 'Pause');
+    dialog.close();
+  }
+});
+
 
 test('new visitors default to size 46 while saved preferences are preserved', () => {
   assert.equal(boot().stored().size, 46);

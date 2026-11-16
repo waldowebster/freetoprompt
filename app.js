@@ -190,6 +190,13 @@ Your words. Your pace. Press play.`;
     }
     if (e.key === 'Escape') { e.preventDefault(); stopPrompting(); return; }
     if (e.metaKey || e.ctrlKey || e.altKey) return;
+    // Tab also works while the playback button or toolbar has focus.
+    // Shift+Tab keeps keyboard navigation available in the reading view.
+    if (e.key === 'Tab' && !e.shiftKey && !e.isComposing) {
+      e.preventDefault();
+      if (!e.repeat) togglePlay();
+      return;
+    }
     if (e.target.closest('button, input, a, textarea, dialog')) return;
     let handled = true;
     switch (e.key) {
