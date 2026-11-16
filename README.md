@@ -50,11 +50,9 @@ Playback pauses when the tab becomes hidden.
 ## Privacy
 
 Scripts are processed locally and are never sent to the server by this app.
-The hosted website uses Google Analytics for traffic measurement, with advertising features disabled.
-Script content, filenames, settings, URL queries, and URL fragments are not included in analytics events.
-Analytics is disabled for local previews, forks, packaged mobile apps, and browsers that signal Do Not Track or Global Privacy Control.
-The teleprompter works without analytics or any external runtime dependency.
-See the [website privacy policy](https://freetoprompt.com/privacy.html) for details.
+This repository includes no analytics or tracking code.
+The official hosted website adds traffic analytics separately during deployment; it is not part of downloaded or self-hosted copies.
+See the [hosted website privacy policy](https://freetoprompt.com/privacy.html) for that deployment's details.
 The hosting provider still handles normal web requests, including IP addresses.
 Browser storage can be cleared by the browser, private browsing, or the user.
 Download a copy of any script you want to keep.

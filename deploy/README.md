@@ -2,7 +2,7 @@
 
 Free to Prompt is a static website.
 Any static host can serve it, including GitHub Pages, Nginx, Apache, or Caddy.
-Only `index.html`, `styles.css`, `app.js`, `favicon.svg`, `favicon.ico`, `robots.txt`, `sitemap.xml`, `assets/share-card.png`, `analytics.js`, `privacy.html`, and `policy.css` are needed at runtime.
+Only `index.html`, `styles.css`, `app.js`, `favicon.svg`, `favicon.ico`, `robots.txt`, `sitemap.xml`, `assets/share-card.png` are needed at runtime.
 Do not expose the repository's `.git` directory or server credentials.
 
 ## AWS Lightsail and Caddy
@@ -35,12 +35,8 @@ The initial deployment is manual; GitHub Actions validates changes but does not 
 Preserve the server's verified SSH host key, use strict host checking, and keep private keys outside this repository.
 
 
-## Website Analytics
+## Deployment-Specific Services
 
-`analytics.js` contains the hosted website's public GA4 measurement ID, not a secret API key.
-It runs only on `https://freetoprompt.com` and skips packaged apps and browsers that request no tracking.
-Self-hosted copies do not send traffic to our property.
-To enable analytics for your own domain, change both the hostname guard and measurement ID and update your privacy policy and consent setup for your deployment.
-Enhanced measurement is disabled in the GA4 web stream; the teleprompter editor must never be used as an analytics data source.
-Caddy allows only the Google tag and Analytics collection hosts needed by this installation, without inline script or eval exceptions.
-The Google tag setup follows [Google's installation guide](https://developers.google.com/tag-platform/gtagjs) and [privacy controls](https://developers.google.com/tag-platform/security/guides/privacy).
+The repository contains no analytics integration or tracking identifier.
+The official hosted website adds its analytics and related privacy page outside this repository during deployment.
+Self-hosted copies use only the static files listed above and do not load that integration.
