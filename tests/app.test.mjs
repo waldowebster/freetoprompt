@@ -159,6 +159,45 @@ test('Tab navigation is preserved in the editor, dialogs, and modified key combi
   }
 });
 
+test('reading starts with a collapsed drawer and accessible settings gear', () => {
+  const app = boot('{"text":"A script"}');
+  app.elements.bar.contains = el => [app.elements.btnPlay, app.elements.btnHideControls].includes(el);
+  app.elements.btnMode.fire('click');
+  assert.equal(app.elements.bar.hidden, true);
+  assert.equal(app.elements.btnShowControls.hidden, false);
+  assert.equal(app.elements.btnShowControls['aria-expanded'], 'false');
+  assert.equal(app.document.activeElement, app.elements.stage);
+  app.window.fire('mousemove');
+  assert.equal(app.elements.bar.hidden, true);
+  app.elements.btnShowControls.fire('click');
+  assert.equal(app.elements.bar.hidden, false);
+  assert.equal(app.elements.btnShowControls['aria-expanded'], 'true');
+  assert.equal(app.document.activeElement, app.elements.btnPlay);
+  app.elements.btnHideControls.fire('click');
+  assert.equal(app.elements.bar.hidden, true);
+  assert.equal(app.document.activeElement, app.elements.stage);
+});
+
+test('C toggles the drawer, resuming collapses it, and returning restores the editor toolbar', () => {
+  const app = boot('{"text":"A script"}');
+  app.elements.bar.contains = el => el === app.elements.btnPlay;
+  app.elements.btnMode.fire('click');
+  app.window.fire('keydown', {key: 'Tab'});
+  app.window.fire('keydown', {key: 'c'});
+  assert.equal(app.elements.bar.hidden, false);
+  app.window.fire('keydown', {key: 'c', repeat: true});
+  assert.equal(app.elements.bar.hidden, false);
+  app.window.fire('keydown', {key: 'Tab'});
+  assert.equal(app.elements.bar.hidden, true);
+  assert.equal(app.elements.btnPlay.textContent, 'Pause');
+  assert.equal(app.document.activeElement, app.elements.stage);
+  app.window.fire('keydown', {key: 'Escape'});
+  assert.equal(app.elements.bar.hidden, false);
+  assert.equal(app.elements.btnShowControls.hidden, true);
+  assert.equal(app.elements.controlsHeading.hidden, true);
+  assert.equal(app.document.activeElement, app.elements.script);
+});
+
 
 test('new visitors default to size 46 while saved preferences are preserved', () => {
   assert.equal(boot().stored().size, 46);

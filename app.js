@@ -89,7 +89,7 @@ Your words. Your pace. Press play.`;
     if (document.activeElement) document.activeElement.blur();
     shownRemaining = '';
     measure(); syncPlay(); wake();
-    $('btnPlay').focus();
+    stage.focus();
     requestWakeLock();
   }
 
@@ -99,6 +99,7 @@ Your words. Your pace. Press play.`;
     $('editor').hidden = false; stage.hidden = true;
     $('btnMode').textContent = 'Play'; $('btnMode').classList.add('primary');
     $('btnPlay').hidden = $('btnTop').hidden = true;
+    setControlsVisible(true);
     $('remaining').textContent = '';
     releaseWakeLock();
     script.focus();
@@ -109,6 +110,7 @@ Your words. Your pace. Press play.`;
     $('paused').hidden = playing;
     $('paused').textContent = pos >= max && max > 0 ? 'Finished' : 'Paused';
     $('btnPlay').setAttribute('aria-pressed', String(playing));
+    if (prompting && playing) setControlsVisible(false);
     wake();
   }
   function togglePlay() {
@@ -124,11 +126,28 @@ Your words. Your pace. Press play.`;
     toastTimer = setTimeout(() => t.classList.remove('show'), 900);
   }
 
-  // Show the control bar on mouse movement, hide it again after a pause.
+  function setControlsVisible(visible) {
+    if (prompting && !visible && $('bar').contains(document.activeElement)) stage.focus();
+    $('bar').hidden = prompting && !visible;
+    $('btnShowControls').hidden = !prompting;
+    $('btnShowControls').setAttribute('aria-expanded', String(prompting && visible));
+    $('btnShowControls').setAttribute('aria-label', visible ? 'Close controls' : 'Open controls');
+    $('controlsHeading').hidden = !prompting;
+  }
+
+  function toggleControls() {
+    const visible = $('bar').hidden;
+    setControlsVisible(visible);
+    if (visible) $('btnPlay').focus();
+    else stage.focus();
+    wake();
+  }
+
+  // Pointer activity resets the reading cursor's idle timer.
   function wake() {
     document.body.classList.remove('idle');
     clearTimeout(idleTimer);
-    idleTimer = setTimeout(() => { if (prompting && playing && !$('bar').contains(document.activeElement)) document.body.classList.add('idle'); }, 2500);
+    idleTimer = setTimeout(() => { if (prompting && playing && !$('bar').contains(document.activeElement) && document.activeElement !== $('btnShowControls')) document.body.classList.add('idle'); }, 2500);
   }
 
   async function toggleFullscreen() {
@@ -190,6 +209,11 @@ Your words. Your pace. Press play.`;
     }
     if (e.key === 'Escape') { e.preventDefault(); stopPrompting(); return; }
     if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if ((e.key === 'c' || e.key === 'C') && !e.target.closest('input, textarea, [contenteditable="true"]')) {
+      e.preventDefault();
+      if (!e.repeat) toggleControls();
+      return;
+    }
     // Tab also works while the playback button or toolbar has focus.
     // Shift+Tab keeps keyboard navigation available in the reading view.
     if (e.key === 'Tab' && !e.shiftKey && !e.isComposing) {
@@ -247,6 +271,9 @@ Your words. Your pace. Press play.`;
   stage.addEventListener('click', () => { if (!dragged) togglePlay(); dragged = false; });
   $('bar').addEventListener('focusin', wake);
   $('bar').addEventListener('pointerdown', wake);
+  $('btnShowControls').addEventListener('click', toggleControls);
+  $('btnShowControls').addEventListener('focus', wake);
+  $('btnHideControls').addEventListener('click', toggleControls);
   window.addEventListener('mousemove', () => { if (prompting) wake(); });
   window.addEventListener('resize', measure);
 

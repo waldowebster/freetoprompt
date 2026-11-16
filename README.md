@@ -35,6 +35,7 @@ Use localhost or HTTPS for the most consistent experience.
 | --- | --- |
 | Play | Ctrl/Cmd + Enter |
 | Play or pause | Space or Tab |
+| Show or hide controls | C |
 | Scroll backward / forward | Up / Down |
 | Decrease / increase speed | Left / Right |
 | Decrease / increase text size | - / + |
@@ -48,6 +49,8 @@ Use Shift + Tab to navigate controls in the reading view.
 Tab keeps its normal navigation behavior in the editor and dialogs.
 Click or tap the reading area to play or pause.
 Playback pauses when the tab becomes hidden.
+The toolbar starts collapsed and collapses again when playback resumes.
+Press C or click the white settings gear in the bottom-right corner to open or close the controls drawer.
 
 ## Privacy
 
