@@ -142,3 +142,7 @@ kbd { padding: 3px 7px; border: 1px solid #405473; border-bottom-width: 2px; bor
 }
 @media (max-width: 370px) { .header-links { flex-wrap: wrap; } .repo-actions a { padding-inline: 8px; } .script-actions button::before { display: none !important; } .view-controls { flex-wrap: wrap; } #btnFull { flex: 1 1 100%; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+
+.privacy-link { display: inline-flex; align-items: center; min-height: 44px; color: #8895ad; font-size: 14px; text-decoration: none; }
+.privacy-link:hover { color: #edf1fa; }
+.privacy-link:focus-visible { outline: 2px solid #78aaff; outline-offset: 4px; border-radius: 4px; }

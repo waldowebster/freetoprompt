@@ -25,6 +25,7 @@
   <link rel="icon" href="favicon.svg?v=coral" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
+  <script src="analytics.js" defer></script>
 </head>
 <body>
   <main id="editor">
@@ -49,7 +50,7 @@
         </div>
       </div>
       <textarea id="script" placeholder="Paste or write your script…" spellcheck="true"></textarea>
-      <div class="script-footer"><span id="wordCount">0 words</span><span id="saveStatus" role="status"></span><button id="btnKeys" class="quiet"><span aria-hidden="true" class="key-icon">⌘</span> Keyboard Shortcuts</button></div>
+      <div class="script-footer"><span id="wordCount">0 words</span><a class="privacy-link" href="privacy.html">Privacy</a><span id="saveStatus" role="status"></span><button id="btnKeys" class="quiet"><span aria-hidden="true" class="key-icon">⌘</span> Keyboard Shortcuts</button></div>
     </section>
   </main>
   <section id="stage" aria-label="Teleprompter" hidden>
