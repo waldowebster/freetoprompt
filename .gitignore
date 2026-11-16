@@ -6,3 +6,10 @@ test-results/
 playwright-report/
 *.pem
 *.key
+
+.aws-local/
+.aws/
+*.p12
+*.pfx
+*.log
+artifacts/

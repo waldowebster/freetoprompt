@@ -55,6 +55,18 @@ The hosting provider still handles normal web requests, including IP addresses.
 Browser storage can be cleared by the browser, private browsing, or the user.
 Download a copy of any script you want to keep.
 
+## Sharing
+
+Link previews use the branded [1200 x 630 share image](https://freetoprompt.com/assets/share-card.png).
+The editable vector source is `assets/share-card.svg`.
+
+## Public Repository Files
+
+The favicon, `robots.txt`, `sitemap.xml`, share image, and example Caddy configuration are intentionally public.
+They support browser branding, search indexing, link previews, and self-hosting.
+Keep credentials, private keys, environment files, logs, and server backups out of Git.
+The deployed web root contains only public runtime assets, not the repository or deployment credentials.
+
 ## Development
 
 The app consists of `index.html`, `styles.css`, and `app.js`.
