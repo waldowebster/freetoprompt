@@ -91,6 +91,8 @@ Your words. Your pace. Press play.`;
     measure(); syncPlay(); wake();
     stage.focus();
     requestWakeLock();
+    // A content-free lifecycle event lets the official site measure use.
+    window.dispatchEvent(new Event('promptstart'));
   }
 
   function stopPrompting() {

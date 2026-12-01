@@ -20,6 +20,7 @@ function boot(saved = '{}', storageFails = false) {
       classList: { add: (...v) => v.forEach(x => classes.add(x)), remove: (...v) => v.forEach(x => classes.delete(x)), contains: v => classes.has(v) },
       addEventListener(name, fn) { const list = handlers.get(name) || []; list.push(fn); handlers.set(name, list); },
       fire(name, extra = {}) { for (const fn of handlers.get(name) || []) fn({target: this, currentTarget: this, preventDefault() {}, ...extra}); },
+      dispatchEvent(event) { this.fire(event.type, event); },
       focus() { document.activeElement = this; }, blur() { document.activeElement = document.body; },
       closest() { return null; }, contains() { return false; }, setAttribute(k, v) { this[k] = v; },
       replaceChildren(...children) { this.children = children; },
@@ -36,7 +37,7 @@ function boot(saved = '{}', storageFails = false) {
   const window = Object.assign(element(), {innerHeight: 800});
   let frame, stored = saved;
   const timers = [];
-  vm.runInNewContext(source, {document, window, navigator: {}, localStorage: {
+  vm.runInNewContext(source, {document, window, Event, navigator: {}, localStorage: {
     getItem() { if (storageFails) throw Error('denied'); return stored; },
     setItem(k, v) { if (storageFails) throw Error('denied'); stored = v; },
   }, performance: {now: () => 0}, requestAnimationFrame: fn => { frame = fn; }, setTimeout: fn => { timers.push(fn); return timers.length; }, clearTimeout() {}});
@@ -50,6 +51,27 @@ test('empty and whitespace-only scripts cannot enter prompting', () => {
   app.elements.script.fire('input');
   app.window.fire('keydown', {key: 'Enter', ctrlKey: true});
   assert.equal(app.elements.stage.hidden, true);
+});
+
+test('promptstart counts successful entries from Play and keyboard, not resumes or empty scripts', () => {
+  const app = boot('{"text":"Private script"}');
+  let starts = 0;
+  app.window.addEventListener('promptstart', event => {
+    starts++;
+    assert.equal(event.detail, undefined);
+  });
+  app.elements.btnMode.fire('click');
+  assert.equal(starts, 1);
+  app.elements.btnPlay.fire('click');
+  app.elements.btnPlay.fire('click');
+  assert.equal(starts, 1);
+  app.window.fire('keydown', {key: 'Escape'});
+  app.window.fire('keydown', {key: 'Enter', ctrlKey: true});
+  assert.equal(starts, 2);
+  app.window.fire('keydown', {key: 'Escape'});
+  app.elements.script.value = '   ';
+  app.window.fire('keydown', {key: 'Enter', ctrlKey: true});
+  assert.equal(starts, 2);
 });
 
 test('corrupt saved settings recover and valid numbers stay within bounds', () => {
