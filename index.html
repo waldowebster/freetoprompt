@@ -4,32 +4,35 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b0e14">
-  <meta name="description" content="A free, open source teleprompter. Write your script, adjust your pace, and start prompting. No signup. Your script stays in your browser.">
-  <title>Free to Prompt | Free, Open Source Teleprompter</title>
+  <meta name="description" content="Free online teleprompter that runs in your browser. No signup, no download, open source. Mirror mode, speed control, and your script stays on your device.">
+  <title>Free Online Teleprompter - No Signup | Free to Prompt</title>
   <link rel="canonical" href="https://freetoprompt.com/">
-  <meta property="og:title" content="Free to Prompt">
-  <meta property="og:description" content="A free, open source teleprompter. No signup. Your script stays in your browser.">
+  <meta property="og:title" content="Free to Prompt - Free Online Teleprompter">
+  <meta property="og:description" content="A free online teleprompter for your browser. No signup, no download, open source. Your script stays on your device.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://freetoprompt.com/">
   <meta property="og:site_name" content="Free to Prompt">
+  <meta property="og:locale" content="en_US">
   <meta property="og:image" content="https://freetoprompt.com/assets/share-card.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Free to Prompt.com. Your words. Your pace. A free, open source teleprompter.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Free to Prompt">
+  <meta name="twitter:title" content="Free to Prompt - Free Online Teleprompter">
   <meta name="twitter:description" content="Your words. Your pace. A free, open source teleprompter.">
   <meta name="twitter:image" content="https://freetoprompt.com/assets/share-card.png">
   <meta name="twitter:image:alt" content="Free to Prompt.com. Your words. Your pace. A free, open source teleprompter.">
-  <link rel="icon" href="favicon.svg?v=coral" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
-  <script src="app.js" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Free to Prompt", "url": "https://freetoprompt.com/", "description": "A free online teleprompter that runs in your browser. No signup, no download, open source.", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any (web browser)", "browserRequirements": "Requires JavaScript and a modern web browser.", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "featureList": ["Free, No Signup", "No Download", "Private", "Mirror and Flip", "Speed and Text Controls", "Keyboard, Mouse, and Touch", "Fullscreen", "Import and Download", "Open Source"], "image": "https://freetoprompt.com/assets/share-card.png", "license": "https://opensource.org/license/mit", "author": {"@type": "Person", "name": "Waldo Webster", "url": "https://waldoprojects.com/"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Free to Prompt really free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Free to Prompt is a free teleprompter with no account, no subscription, no trial period, and no watermark. The source code is free as well, under the MIT license."}}, {"@type": "Question", "name": "Do I need an account or a download?", "acceptedAnswer": {"@type": "Answer", "text": "No. Free to Prompt is an online teleprompter with no signup and no download. Open freetoprompt.com in a modern browser and start reading."}}, {"@type": "Question", "name": "Is my script stored or uploaded anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "Your script is saved only in your browser's local storage, on your own device, so it is still there when you come back. It is never sent to a server. Download a copy of any script you want to keep, because clearing your browser data removes it."}}, {"@type": "Question", "name": "Does it work on a phone or tablet?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The teleprompter works in modern browsers on iPhone, iPad, and Android. Tap the screen to play or pause, and drag to move through your script."}}, {"@type": "Question", "name": "Does it support mirror mode for teleprompter glass?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Mirror reverses the text horizontally so it reads correctly when reflected in teleprompter glass or a beam splitter. Flip turns the text upside down for rigs that need it. The controls stay readable in both modes."}}, {"@type": "Question", "name": "Can I control the teleprompter with the keyboard?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Press Space or Tab to play or pause, Left and Right to change speed, Up and Down to scroll, Plus and Minus to change text size, R to restart, M to mirror, F for fullscreen, and Escape to return to the editor."}}, {"@type": "Question", "name": "Is Free to Prompt open source?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Free to Prompt is an open source teleprompter released under the MIT license. The code is public on GitHub, and issues and pull requests are welcome."}}, {"@type": "Question", "name": "Who makes Free to Prompt?", "acceptedAnswer": {"@type": "Answer", "text": "Free to Prompt is built by Waldo Webster as a Waldo Project."}}]}</script>
+  <link rel="icon" href="favicon.svg?v=70204e60960c" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=fdf12db22351">
+  <script src="app.js?v=e34386611111" defer></script>
 </head>
 <body>
   <main id="editor">
     <header class="header">
-      <h1><img class="brand-mark" src="favicon.svg?v=coral" width="46" height="46" alt=""><span>Free<span class="wordmark-to"> to </span>Prompt<span class="brand-period">.</span>com</span></h1>
+      <div class="brand"><img class="brand-mark" src="favicon.svg?v=70204e60960c" width="46" height="46" alt=""><span>Free<span class="wordmark-to"> to </span>Prompt<span class="brand-period">.</span>com</span></div>
       <nav class="header-links" aria-label="Project links">
         <a class="maker" href="https://waldo.biz/" target="_blank" rel="noopener noreferrer" aria-label="Waldo Project, visit waldo.biz"><span>WALDO</span><svg class="maker-heart" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-9-5.5-9-12a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6.5-9 12-9 12Z"/></svg><span>PROJECT</span></a>
         <div class="repo-actions">
@@ -77,6 +80,53 @@
       <button id="btnFull">Fullscreen</button>
     </div>
   </footer>
+  <article class="about" aria-label="About Free to Prompt">
+    <header class="about-intro">
+      <h1>Free Online Teleprompter - No Signup, Open Source</h1>
+      <p>Free to Prompt is a free online teleprompter that runs entirely in your browser. Paste or write your script, set your speed and text size, and press Play to read from a smooth, distraction-free scroll. This browser teleprompter needs no signup and no download, and your script never leaves your device.</p>
+    </header>
+    <section aria-labelledby="featuresTitle">
+      <h2 id="featuresTitle">Features</h2>
+      <ul class="features">
+        <li><h3>Free, No Signup</h3><p>No account, subscription, trial, or watermark. Open the page and start prompting.</p></li>
+        <li><h3>No Download</h3><p>Runs in any modern browser on Mac, Windows, Linux, Chromebook, iPhone, iPad, and Android.</p></li>
+        <li><h3>Private</h3><p>Your script and settings stay in your browser's local storage. Your script is never uploaded.</p></li>
+        <li><h3>Mirror and Flip</h3><p>Reverse the text horizontally or vertically for teleprompter glass and beam splitter rigs.</p></li>
+        <li><h3>Speed and Text Controls</h3><p>Adjust scroll speed, text size, brightness, and line width while you read.</p></li>
+        <li><h3>Keyboard, Mouse, and Touch</h3><p>Play, pause, change speed, and scroll with shortcuts, the mouse wheel, or a finger.</p></li>
+        <li><h3>Fullscreen</h3><p>Read in a distraction-free fullscreen view that keeps the screen awake where the browser allows it.</p></li>
+        <li><h3>Import and Download</h3><p>Open a text or Markdown file, and download your script as a plain text file.</p></li>
+        <li><h3>Open Source</h3><p>MIT licensed, with no build step and no dependencies. <a href="https://github.com/waldowebster/freetoprompt">Read the code on GitHub</a>.</p></li>
+      </ul>
+    </section>
+    <section aria-labelledby="howTitle">
+      <h2 id="howTitle">How to Use the Teleprompter</h2>
+      <ol class="steps">
+        <li>Paste or write your script in the editor, or choose Import to open a text file.</li>
+        <li>Set the speed, text size, brightness, and width. Text size and brightness preview live in the editor.</li>
+        <li>Turn on Mirror or Flip if you are reading through teleprompter glass.</li>
+        <li>Press Play, or Ctrl or Cmd with Enter, to start scrolling.</li>
+        <li>Press Space to pause and resume, use the arrow keys to change speed or scroll, and press Escape to edit your script.</li>
+      </ol>
+    </section>
+    <section aria-labelledby="faqTitle">
+      <h2 id="faqTitle">Frequently Asked Questions</h2>
+      <div class="faq">
+        <div><h3>Is Free to Prompt really free?</h3><p>Yes. Free to Prompt is a free teleprompter with no account, no subscription, no trial period, and no watermark. The source code is free as well, under the MIT license.</p></div>
+        <div><h3>Do I need an account or a download?</h3><p>No. Free to Prompt is an online teleprompter with no signup and no download. Open freetoprompt.com in a modern browser and start reading.</p></div>
+        <div><h3>Is my script stored or uploaded anywhere?</h3><p>Your script is saved only in your browser's local storage, on your own device, so it is still there when you come back. It is never sent to a server. Download a copy of any script you want to keep, because clearing your browser data removes it.</p></div>
+        <div><h3>Does it work on a phone or tablet?</h3><p>Yes. The teleprompter works in modern browsers on iPhone, iPad, and Android. Tap the screen to play or pause, and drag to move through your script.</p></div>
+        <div><h3>Does it support mirror mode for teleprompter glass?</h3><p>Yes. Mirror reverses the text horizontally so it reads correctly when reflected in teleprompter glass or a beam splitter. Flip turns the text upside down for rigs that need it. The controls stay readable in both modes.</p></div>
+        <div><h3>Can I control the teleprompter with the keyboard?</h3><p>Yes. Press Space or Tab to play or pause, Left and Right to change speed, Up and Down to scroll, Plus and Minus to change text size, R to restart, M to mirror, F for fullscreen, and Escape to return to the editor.</p></div>
+        <div><h3>Is Free to Prompt open source?</h3><p>Yes. Free to Prompt is an open source teleprompter released under the MIT license. The code is public on GitHub, and issues and pull requests are welcome.</p></div>
+        <div><h3>Who makes Free to Prompt?</h3><p>Free to Prompt is built by Waldo Webster as a Waldo Project.</p></div>
+      </div>
+    </section>
+    <footer class="about-footer">
+      <nav aria-label="Guides"><a href="teleprompter-for-youtube-tiktok.html">Teleprompter for YouTube and TikTok</a><a href="teleprompter-mirror-mode.html">Mirror Mode for Teleprompter Glass</a><a href="free-teleprompter-comparison.html">Free vs Paid Teleprompters</a><a href="open-source-private-teleprompter.html">Open Source and Privacy</a></nav>
+      <nav aria-label="Project"><a href="https://github.com/waldowebster/freetoprompt">GitHub</a><a href="https://waldoprojects.com/">Waldo Projects</a></nav>
+    </footer>
+  </article>
   <button id="btnShowControls" aria-label="Open controls" aria-controls="bar" aria-expanded="false" aria-keyshortcuts="c" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 3-.6 2.2-1.4.8-2.2-.6-2.5 4.2 1.6 1.6v1.6l-1.6 1.6 2.5 4.2 2.2-.6 1.4.8.6 2.2h5l.6-2.2 1.4-.8 2.2.6 2.5-4.2-1.6-1.6v-1.6l1.6-1.6-2.5-4.2-2.2.6-1.4-.8L14.5 3Z"/><circle cx="12" cy="12" r="3"/></svg></button>
   <dialog id="resetDialog" aria-labelledby="resetTitle" aria-describedby="resetDescription">
     <h2 id="resetTitle">Reset Script?</h2>

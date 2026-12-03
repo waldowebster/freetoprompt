@@ -2,7 +2,7 @@
 
 Free to Prompt is a static website.
 Any static host can serve it, including GitHub Pages, Nginx, Apache, or Caddy.
-Only `index.html`, `styles.css`, `app.js`, `favicon.svg`, `favicon.ico`, `robots.txt`, `sitemap.xml`, `assets/share-card.png` are needed at runtime.
+Only the `.html` pages, `styles.css`, `guide.css`, `app.js`, `favicon.svg`, `favicon.ico`, `robots.txt`, `sitemap.xml`, and `assets/share-card.png` are needed at runtime.
 Do not expose the repository's `.git` directory or server credentials.
 
 ## AWS Lightsail and Caddy
@@ -22,6 +22,13 @@ Visitors can use the app for free.
 8. Verify HTTPS, redirects, security headers, and browser behavior.
 
 Caddy requests and renews certificates automatically once public DNS resolves to the server.
+
+## Caching and Page Addresses
+
+Pages load their stylesheets, scripts, and icons as `file?v=HASH`, where the hash comes from the file's content.
+`Caddyfile` serves those addresses with a one year immutable cache lifetime and revalidates everything else, including the pages themselves.
+Run `node scripts/fingerprint.mjs` after changing an asset so that its address changes with it.
+Extensionless addresses such as `/privacy` redirect permanently to the matching `.html` page.
 No AWS or GitHub credentials are needed by the running website.
 
 ## Releases and Rollback
@@ -39,4 +46,5 @@ Preserve the server's verified SSH host key, use strict host checking, and keep 
 
 The repository contains no analytics integration or tracking identifier.
 The official hosted website adds its analytics and related privacy page outside this repository during deployment.
+`sitemap.xml` and the canonical addresses describe that website, so the sitemap also lists its `privacy.html`.
 Self-hosted copies use only the static files listed above and do not load that integration.

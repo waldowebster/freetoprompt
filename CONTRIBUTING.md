@@ -7,6 +7,7 @@ Avoid adding runtime dependencies for functionality that browser APIs can provid
 ## Verify Changes
 
 Run `node --check app.js` and `node --test tests/*.test.mjs`.
+After editing a stylesheet, script, or icon, run `node scripts/fingerprint.mjs` to refresh the `?v=` hashes in the pages.
 Test the affected behavior in a real browser and include the results in your pull request.
 
 For changes to playback or controls, check:

@@ -7,9 +7,29 @@ freetoprompt.com {
 		Referrer-Policy no-referrer
 		Permissions-Policy "camera=(), microphone=(), geolocation=(), fullscreen=(self), screen-wake-lock=(self)"
 		Strict-Transport-Security "max-age=31536000"
-		Cache-Control "no-cache"
 		-Server
 	}
+
+	# Pages reference assets as file?v=HASH (see scripts/fingerprint.mjs), so
+	# those URLs never change content. Everything else is revalidated.
+	@fingerprinted {
+		path *.css *.js *.svg *.png *.ico
+		query v=*
+	}
+	@revalidated not {
+		path *.css *.js *.svg *.png *.ico
+		query v=*
+	}
+	header @fingerprinted Cache-Control "public, max-age=31536000, immutable"
+	header @revalidated Cache-Control "no-cache"
+
+	# /privacy and other extensionless page addresses go to the .html file.
+	@page {
+		not path */
+		file {path}.html
+	}
+	redir @page {path}.html permanent
+
 	file_server
 }
 

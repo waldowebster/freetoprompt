@@ -77,6 +77,7 @@ The deployed web root contains only public runtime assets, not the repository or
 ## Development
 
 The app consists of `index.html`, `styles.css`, and `app.js`.
+The guide pages are static HTML styled by `guide.css`.
 The original single-file script is preserved in the first Git commit.
 
 Run the source checks with Node.js 22 or later:
